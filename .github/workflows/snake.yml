@@ -1,4 +1,4 @@
-name: Generate Snake Matrix
+name: Update contribution tape
 
 on:
   schedule:
@@ -8,17 +8,17 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: Platane/snk@v3
-        with:
-          github_user_name: VatshVan
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-      
+      - uses: actions/checkout@v4
+
+      - run: python3 tape/tape.py activity dist
+
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
